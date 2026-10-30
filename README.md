@@ -68,7 +68,7 @@ createPositionReadout(element, settings, {
 
 ### Renderer and tile activity
 
-`attachRendererActivity(element, source)` sets the `is-rendering` class, `data-render-state` and a Rendering/Idle title from a `RenderActivitySource` (`isRendering`, `onActiveRenderChange`). `attachTileStreamingActivity` does the same with `is-streaming` for a `TileStreamingSource` (`isStreamingTiles`, `onTilesStreamingChange`), independent of render activity.
+`attachRendererActivity(element, source)` sets the `is-rendering` class, `data-render-state` and a Rendering/Idle title from a `RenderActivitySource` (`isRendering`, `onActiveRenderChange`). It shows idle only after the scheduler has stayed idle for `RENDER_ACTIVITY_IDLE_DELAY_MS` (500 ms): frames drawn on demand, one per camera move, start and stop the scheduler every frame, and shown as they come the indicator would flicker off while the view is plainly moving. `attachTileStreamingActivity` does the same with `is-streaming` for a `TileStreamingSource` (`isStreamingTiles`, `onTilesStreamingChange`), independent of render activity.
 
 ```ts
 const detachActivity = attachRendererActivity(rendererButton, {
