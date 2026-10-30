@@ -4,18 +4,40 @@ export interface RenderActivitySource {
   onActiveRenderChange(listener: (active: boolean) => void): () => void;
 }
 
-/** Reflect scheduler activity directly; no polling or animation loop while idle. */
+/**
+ * How long the button keeps showing rendering once the scheduler goes idle.
+ * Frames drawn on demand, one per camera move, stop and start the scheduler
+ * every frame; shown as they are, the indicator restarts each frame and looks
+ * off while the view is plainly moving.
+ */
+export const RENDER_ACTIVITY_IDLE_DELAY_MS = 500;
+
+/** Reflect scheduler activity; no polling or animation loop while idle, one timer to show it idle. */
 export function attachRendererActivity(button: HTMLElement, source: RenderActivitySource): () => void {
   const originalTitle = button.title;
+  const owner = button.ownerDocument.defaultView ?? globalThis;
+  let shown: boolean | null = null;
+  let idleTimer: ReturnType<typeof setTimeout> | null = null;
+  const clearIdleTimer = (): void => {
+    if (idleTimer !== null) { owner.clearTimeout(idleTimer); idleTimer = null; }
+  };
+  const show = (active: boolean): void => {
+    shown = active;
+    button.classList.toggle("is-rendering", active);
+    button.dataset.renderState = active ? "rendering" : "idle";
+    button.title = `${originalTitle} ${active ? "Rendering" : "Idle — rendering on demand"}.`;
+  };
   return bindActivity(
     listener => source.onActiveRenderChange(listener),
     () => source.isRendering(),
     active => {
-      button.classList.toggle("is-rendering", active);
-      button.dataset.renderState = active ? "rendering" : "idle";
-      button.title = `${originalTitle} ${active ? "Rendering" : "Idle — rendering on demand"}.`;
+      if (active) { clearIdleTimer(); if (shown !== true) show(true); return; }
+      if (shown !== true) { show(false); return; }
+      if (idleTimer === null) idleTimer = owner.setTimeout(() => { idleTimer = null; show(false); }, RENDER_ACTIVITY_IDLE_DELAY_MS);
     },
     () => {
+      clearIdleTimer();
+      shown = null;
       button.classList.remove("is-rendering");
       delete button.dataset.renderState;
       button.title = originalTitle;
