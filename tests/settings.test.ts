@@ -72,13 +72,13 @@ describe("host toolbar catalog and retained choices", () => {
       return registry;
     };
     const settings = create();
-    expect(settings.inspect(TOOLBAR_ACTIVITY_OUTLINE_ID)).toMatchObject({ value: "spinning", provenance: "default" });
+    expect(settings.inspect(TOOLBAR_ACTIVITY_OUTLINE_ID)).toMatchObject({ value: "still", provenance: "default" });
     expect(settings.list()[0].home).toEqual({ tab: "interface", section: "toolbar", level: "main" });
-    expect(settings.set(TOOLBAR_ACTIVITY_OUTLINE_ID, "still")).toEqual({ ok: true });
-    expect(create().get(TOOLBAR_ACTIVITY_OUTLINE_ID)).toBe("still");
+    expect(settings.set(TOOLBAR_ACTIVITY_OUTLINE_ID, "spinning")).toEqual({ ok: true });
+    expect(create().get(TOOLBAR_ACTIVITY_OUTLINE_ID)).toBe("spinning");
     expect(settings.set(TOOLBAR_ACTIVITY_OUTLINE_ID, "off").ok).toBe(false);
     settings.reset(TOOLBAR_ACTIVITY_OUTLINE_ID);
-    expect(create().get(TOOLBAR_ACTIVITY_OUTLINE_ID)).toBe("spinning");
+    expect(create().get(TOOLBAR_ACTIVITY_OUTLINE_ID)).toBe("still");
   });
 
   it("draws the still activity outline as the reduced-motion one, on the chips the comet runs on and at its specificity", () => {
