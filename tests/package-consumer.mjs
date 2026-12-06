@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = realpathSync(fileURLToPath(new URL("../", import.meta.url)));
-const owner = "toolbar", required = {"@foss-earth/toolbar": "0.1.0", "@foss-earth/ui": "0.1.0", "typescript": "5.9.3", "jsdom": "29.1.1"};
+const owner = "toolbar", required = {"@foss-earth/toolbar": "0.1.0", "@g-ai/3d-ui": "0.1.0", "typescript": "5.9.3", "jsdom": "29.1.1"};
 const closureName = process.env.TOOLBAR_CONSUMER_ARCHIVES;
 assert.ok(closureName, "TOOLBAR_CONSUMER_ARCHIVES must name the exact archive closure JSON; this harness packs no source or ancestor dependency.");
 const closureFile = path.resolve(closureName), closure = JSON.parse(readFileSync(closureFile, "utf8"));
@@ -68,7 +68,7 @@ inventory(path.join(workspace, "node_modules"));
 for (const name of supplied.keys()) assert.ok(installedNames.has(name), `Declared archive not installed: ${name}`);
 writeFileSync(path.join(workspace, "guard.mjs"), `import { registerHooks } from "node:module";import { realpathSync } from "node:fs";import { fileURLToPath } from "node:url";import path from "node:path";
 const root=realpathSync(process.cwd())+path.sep;
-registerHooks({resolve(specifier,context,next){const result=next(specifier,context);if(result.url.startsWith("node:"))return result;if(!result.url.startsWith("file:"))throw new Error("UNSUPPORTED_MODULE_PROTOCOL");const resolved=realpathSync(fileURLToPath(result.url));if(!resolved.startsWith(root))throw new Error("OUTSIDE_ISOLATED_WORKSPACE");if(process.env.CONSUMER_FORBID_PEERS==="1"&&/[/\\\\]node_modules[/\\\\](?:@foss-earth[/\\\\](?:ui|engine|renderer|sky|scenes|360)|react(?:-dom)?)(?:[/\\\\]|$)/.test(resolved))throw new Error("PURE_IMPORTED_PEER");return result;}});`);
+registerHooks({resolve(specifier,context,next){const result=next(specifier,context);if(result.url.startsWith("node:"))return result;if(!result.url.startsWith("file:"))throw new Error("UNSUPPORTED_MODULE_PROTOCOL");const resolved=realpathSync(fileURLToPath(result.url));if(!resolved.startsWith(root))throw new Error("OUTSIDE_ISOLATED_WORKSPACE");if(process.env.CONSUMER_FORBID_PEERS==="1"&&/[/\\\\]node_modules[/\\\\](?:@foss-earth[/\\\\](?:engine|renderer|sky|scenes|360)|@g-ai[/\\\\]3d-ui|react(?:-dom)?)(?:[/\\\\]|$)/.test(resolved))throw new Error("PURE_IMPORTED_PEER");return result;}});`);
 for (const fixture of ["minimal.mjs", "host-dom.mjs"]) {
   writeFileSync(path.join(workspace, fixture), readFileSync(path.join(root, "fixtures", "consumer", fixture)));
   run(process.execPath, ["--import", "./guard.mjs", fixture], fixture.replace(/\.mjs$/, "") + ".log", fixture === "minimal.mjs" ? { CONSUMER_FORBID_PEERS: "1" } : {});
@@ -76,7 +76,7 @@ for (const fixture of ["minimal.mjs", "host-dom.mjs"]) {
 writeFileSync(path.join(output, "outside.mjs"), "export const outside=true;\n");
 writeFileSync(path.join(workspace, "negative.mjs"), `import assert from "node:assert/strict";await assert.rejects(import(${JSON.stringify(path.join(output, "outside.mjs"))}), /OUTSIDE_ISOLATED_WORKSPACE/);`);
 run(process.execPath, ["--import", "./guard.mjs", "negative.mjs"], "isolation-negative.log");
-writeFileSync(path.join(workspace, "peer-negative.mjs"), `import assert from "node:assert/strict";await assert.rejects(import("@foss-earth/ui/settings"), /PURE_IMPORTED_PEER/);`);
+writeFileSync(path.join(workspace, "peer-negative.mjs"), `import assert from "node:assert/strict";await assert.rejects(import("@g-ai/3d-ui/settings"), /PURE_IMPORTED_PEER/);`);
 run(process.execPath, ["--import", "./guard.mjs", "peer-negative.mjs"], "peer-negative.log", { CONSUMER_FORBID_PEERS: "1" });
 writeFileSync(path.join(workspace, "public.ts"), readFileSync(path.join(root, "fixtures", "consumer", "minimal.ts")));
 writeFileSync(path.join(workspace, "tsconfig.json"), JSON.stringify({ compilerOptions: { noEmit: true, strict: true, skipLibCheck: false, target: "ES2023", module: "NodeNext", moduleResolution: "NodeNext", lib: ["ES2023", "DOM", "DOM.Iterable"], types: [], incremental: true, tsBuildInfoFile: "node_modules/.tmp/consumer.tsbuildinfo" }, files: ["public.ts"] }, null, 2));

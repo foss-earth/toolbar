@@ -1,9 +1,9 @@
-import type { SettingsRegistry } from "@foss-earth/ui/settings";
-import type { ParameterSectionOptions, ParameterSectionHandle } from "@foss-earth/ui/browser";
+import type { SettingsRegistry } from "@g-ai/3d-ui/settings";
+import type { ParameterSectionOptions, ParameterSectionHandle } from "@g-ai/3d-ui/browser";
 
 export type ToolbarParameterSectionFactory = (settings: SettingsRegistry, options: ParameterSectionOptions) => ParameterSectionHandle;
 export interface ToolbarInterfaceOptions {
-  /** Supply @foss-earth/ui/browser's factory; this optional entry initializes no UI singleton. */
+  /** Supply @g-ai/3d-ui/browser's factory; this optional entry initializes no UI singleton. */
   createParameterSection: ToolbarParameterSectionFactory;
   /** The host's existing readings pulse; sections create no timer of their own. */
   refresh: ParameterSectionOptions["refresh"];

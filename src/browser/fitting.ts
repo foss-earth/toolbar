@@ -1,4 +1,4 @@
-import type { SettingsRegistry } from "@foss-earth/ui/settings";
+import type { SettingsRegistry } from "@g-ai/3d-ui/settings";
 import { MAP_SOURCE_JOIN_ID, readToolbarPreference, toolbarPriorityParameterId, toolbarSettingsIds, TOOLBAR_EDIT_PRIORITIES_ID, type ToolbarItemDescriptor } from "../settings.js";
 import { fitHudBar, hudBarEndPlace, type HudBarFitItem, type HudBarLayoutPorts } from "./hudBarFit.js";
 export interface ToolbarFitPorts {

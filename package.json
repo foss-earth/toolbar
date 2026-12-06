@@ -44,10 +44,10 @@
     "check:implementation": "npm run typecheck && npm run lint && npm test && npm run build && npm run typecheck:consumer && npm run test:consumer"
   },
   "peerDependencies": {
-    "@foss-earth/ui": "0.1.0"
+    "@g-ai/3d-ui": "0.1.0"
   },
   "peerDependenciesMeta": {
-    "@foss-earth/ui": {
+    "@g-ai/3d-ui": {
       "optional": true
     }
   },

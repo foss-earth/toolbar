@@ -2,7 +2,7 @@
 
 import { readFileSync } from "node:fs";
 import { URL as NodeURL } from "node:url";
-import { createSettingsRegistry } from "@foss-earth/ui/settings";
+import { createSettingsRegistry } from "@g-ai/3d-ui/settings";
 import { createToolbarParameters, type ToolbarItemDescriptor } from "./settings.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HUD_BUTTON_VISIBILITY_MIGRATION, HUD_BUTTON_VISIBILITY_STORAGE_KEY, loadHudButtonVisibility, saveHudButtonVisibility } from "./hudButtonVisibility.js";

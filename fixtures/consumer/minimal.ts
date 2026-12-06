@@ -1,8 +1,8 @@
 import { createToolbarParameters, formatAltitude, type ToolbarItemDescriptor, type PositionReading, type ToolbarViewReading, type CameraAltitude, type RenderActivitySource, type TileStreamingSource, type MapDownloadSource, type SceneHudSource, type SceneHudCredit, type HelpModalHandle, type SceneHudHandle } from "@foss-earth/toolbar";
-import { createSettingsRegistry } from "@foss-earth/ui/settings";
+import { createSettingsRegistry } from "@g-ai/3d-ui/settings";
 import { createPositionReadout, createLatitudeIcon, createLongitudeIcon, createHudBar, renderPerformanceChips, fitHudBar, browserHudBarLayoutPorts, bindToolbarLauncher, createToolbarInterfaceSection, attachRendererActivity, attachTileStreamingActivity, attachMapDownloadSpeed, setMapSourceLabel, createHelpModal, createSceneHud } from "@foss-earth/toolbar/browser";
 import type { HudBarLayoutPorts } from "@foss-earth/toolbar";
-import { createParameterSection, createExternalLinkIcon } from "@foss-earth/ui/browser";
+import { createParameterSection, createExternalLinkIcon } from "@g-ai/3d-ui/browser";
 const items: ToolbarItemDescriptor[] = [{ id: "host", label: "Host", defaultPriority: 0, visibilityId: "interface.toolbar.host", description: "Shows the host launcher.", defaultReason: "Host default.", source: "host/toolbar.ts" }];
 const settings = createSettingsRegistry({ storage: null }); settings.register(createToolbarParameters(items));
 formatAltitude(1000, 0, "asl", "m");

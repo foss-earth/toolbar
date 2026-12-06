@@ -1,4 +1,4 @@
-import type { LegacyMigration } from "@foss-earth/ui/settings";
+import type { LegacyMigration } from "@g-ai/3d-ui/settings";
 
 /** Observations are supplied by the renderer/engine; this module collects none. */
 export interface ToolbarPerformanceSnapshot {

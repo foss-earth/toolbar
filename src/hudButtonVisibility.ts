@@ -1,4 +1,4 @@
-import type { LegacyMigration, SettingsRegistry } from "@foss-earth/ui/settings";
+import type { LegacyMigration, SettingsRegistry } from "@g-ai/3d-ui/settings";
 import type { ToolbarVisibility } from "./settings.js";
 
 /**

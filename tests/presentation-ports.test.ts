@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
-import { createExternalLinkIcon } from "@foss-earth/ui/browser";
+import { createExternalLinkIcon } from "@g-ai/3d-ui/browser";
 import { attachMapDownloadSpeed, setMapSourceLabel } from "../src/browser/mapDownloadHud.js";
 import { createHelpModal } from "../src/browser/helpModal.js";
 import { createSceneHud, type SceneHudState } from "../src/browser/sceneHud.js";

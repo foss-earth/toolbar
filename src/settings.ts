@@ -1,4 +1,4 @@
-import type { ParameterSpec } from "@foss-earth/ui/settings";
+import type { ParameterSpec } from "@g-ai/3d-ui/settings";
 import { POSITION_COORDINATE_LABELS_ID, POSITION_ALTITUDE_ID, POSITION_ALTITUDE_UNIT_ID } from "./position.js";
 export type ToolbarVisibility = "on" | "auto" | "off";
 export const INTERFACE_TAB = "interface";
@@ -209,7 +209,7 @@ export const POSITION_PARAMETERS: readonly ParameterSpec[] = [
 ];
 
 /** Same interpretation as the current host toolbar, without its singleton. */
-export function readToolbarPreference(settings: import("@foss-earth/ui/settings").SettingsRegistry, id: string): { wanted: boolean; pinned: boolean } {
+export function readToolbarPreference(settings: import("@g-ai/3d-ui/settings").SettingsRegistry, id: string): { wanted: boolean; pinned: boolean } {
   const mode = settings.get(id);
   return { wanted: mode === "on" || mode === "auto", pinned: mode === "on" };
 }

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
-import { createSettingsRegistry } from "@foss-earth/ui/settings";
+import { createSettingsRegistry } from "@g-ai/3d-ui/settings";
 import { POSITION_PARAMETERS, createToolbarParameters, type ToolbarItemDescriptor } from "../src/settings.js";
 import { POSITION_SEA_LEVEL_GRID_ID } from "../src/position.js";
 import { createPositionReadout } from "../src/browser/positionReadout.js";

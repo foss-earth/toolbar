@@ -1,4 +1,4 @@
-import type { SettingsRegistry } from "@foss-earth/ui/settings";
+import type { SettingsRegistry } from "@g-ai/3d-ui/settings";
 import { formatDistance, type PositionHeightDatum } from "../position.js";
 import { createPositionReadout, type PositionReadoutOptions } from "./positionReadout.js";
 /** Drawn position and view readings supplied by the host; no camera control. */

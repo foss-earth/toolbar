@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { createExternalLinkIcon } from "@foss-earth/ui/browser";
+import { createExternalLinkIcon } from "@g-ai/3d-ui/browser";
 import { createSceneHud, type SceneHudState, type SceneHudSource, type SceneHudCredit } from "./sceneHud.js";
 
 afterEach(() => document.body.replaceChildren());

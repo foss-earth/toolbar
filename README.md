@@ -13,7 +13,7 @@ This package owns presentation only. Camera and navigation, map/terrain/geoid ca
 | `@foss-earth/toolbar/legacy` | Deprecated static menu construction, kept for old imports. It has no popup or open actions. |
 | `@foss-earth/toolbar/styles.css` | Bottom offsets, flex wrapping, and chip, button, position and theme styles. The host's end slot uses `.hud-bar-end`. |
 
-The root entry has no dependency on React, DOM globals or renderer initialization. Browser modules do nothing until the host calls them. Types from [`@foss-earth/ui`](https://github.com/foss-earth/ui) (`SettingsRegistry`, `ParameterSpec`, the panel factories) are imported as types only, and the UI package is an optional peer dependency.
+The root entry has no dependency on React, DOM globals or renderer initialization. Browser modules do nothing until the host calls them. Types from [`@g-ai/3d-ui`](https://github.com/g-AI-org/3d-ui) (`SettingsRegistry`, `ParameterSpec`, the panel factories) are imported as types only, and the UI package is an optional peer dependency.
 
 ## Using it
 
@@ -106,7 +106,7 @@ The host passes the UI package's panel factory, its reading-refresh subscription
 
 ## Development
 
-This package's own `npm install`, tests and build don't work on their own yet, because it names `@foss-earth/ui` by a version that isn't published. Libraries are normally developed through the app, which uses them straight from their checkouts. See [local source](https://github.com/foss-earth/app#local-source).
+This package's own `npm install`, tests and build don't work on their own yet, because it names `@g-ai/3d-ui` by a version that isn't published. Libraries are normally developed through the app, which uses them straight from their checkouts. See [local source](https://github.com/foss-earth/app#local-source).
 
 ## License
 

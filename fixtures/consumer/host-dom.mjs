@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { createSettingsRegistry } from "@foss-earth/ui/settings";
-import { createParameterSection, createExternalLinkIcon } from "@foss-earth/ui/browser";
+import { createSettingsRegistry } from "@g-ai/3d-ui/settings";
+import { createParameterSection, createExternalLinkIcon } from "@g-ai/3d-ui/browser";
 import { POSITION_PARAMETERS, createToolbarParameters } from "@foss-earth/toolbar";
 import { createToolbarInterfaceSection, createPositionInterfaceSection, createHudBar, createPositionReadout, createLatitudeIcon, createLongitudeIcon, renderPerformanceChips, fitHudBar, bindToolbarLauncher, attachRendererActivity, attachTileStreamingActivity, attachMapDownloadSpeed, setMapSourceLabel, createHelpModal, createSceneHud } from "@foss-earth/toolbar/browser";
 
