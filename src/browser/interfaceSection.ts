@@ -14,7 +14,7 @@ export interface ToolbarInterfaceOptions {
   covers?: readonly string[];
   panelStorage?: ParameterSectionOptions["panelStorage"];
 }
-/** Interface → Toolbar; theme/feature controls and the containing tab remain host-owned. */
+/** UI → Toolbar; theme/feature controls and the containing tab remain host-owned. */
 export function createToolbarInterfaceSection(settings: SettingsRegistry, options: ToolbarInterfaceOptions): ParameterSectionHandle {
   requireHostPorts(options);
   return options.createParameterSection(settings, { tab: "interface", section: "toolbar", main: options.main, covers: options.covers, panelStorage: options.panelStorage, refresh: options.refresh, document: options.document });

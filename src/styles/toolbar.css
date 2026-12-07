@@ -55,7 +55,8 @@ html[data-hud-home-clearance="true"] {
   flex-wrap: wrap;
   align-items: center;
   gap: 3px;
-  font-family: "SF Mono", "Menlo", "Monaco", monospace;
+  font-family: var(--ui-font, "SF Mono", "Menlo", "Monaco", monospace);
+  font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
 
@@ -136,7 +137,7 @@ html[data-world-edges="flush"] .hud-bar :is(.hud-chip, .hud-circle-button)::befo
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 10px;
+  padding: calc(6px * var(--ui-padding-scale, 1)) calc(10px * var(--ui-padding-scale, 1));
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 8px;
   background: rgba(10, 14, 22, 0.76);
@@ -144,7 +145,7 @@ html[data-world-edges="flush"] .hud-bar :is(.hud-chip, .hud-circle-button)::befo
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(8px);
   font: inherit;
-  font-size: 11px;
+  font-size: calc(11px * var(--ui-font-scale, 1));
   line-height: 1.1;
   letter-spacing: 0;
   white-space: nowrap;
@@ -221,7 +222,7 @@ html[data-world-edges="flush"] .hud-bar :is(.hud-chip, .hud-circle-button)::befo
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px;
+  padding: calc(4px * var(--ui-padding-scale, 1));
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 8px;
   background: rgba(10, 14, 22, 0.94);
@@ -237,13 +238,13 @@ html[data-world-edges="flush"] .hud-bar :is(.hud-chip, .hud-circle-button)::befo
   background: rgba(255, 255, 255, 0.06);
   color: inherit;
   font: inherit;
-  font-size: 12px;
+  font-size: calc(12px * var(--ui-font-scale, 1));
   font-variant-numeric: tabular-nums;
 }
 
 .hud-position-editor input {
   min-width: 6ch;
-  padding: 2px 4px;
+  padding: calc(2px * var(--ui-padding-scale, 1)) calc(4px * var(--ui-padding-scale, 1));
   text-align: right;
 }
 
@@ -251,7 +252,7 @@ html[data-world-edges="flush"] .hud-bar :is(.hud-chip, .hud-circle-button)::befo
   field-sizing: content;
   width: max-content;
   flex: none;
-  padding: 2px 4px;
+  padding: calc(2px * var(--ui-padding-scale, 1)) calc(4px * var(--ui-padding-scale, 1));
 }
 
 .hud-circle-button {
@@ -259,8 +260,8 @@ html[data-world-edges="flush"] .hud-bar :is(.hud-chip, .hud-circle-button)::befo
   width: 30px;
   height: 28px;
   padding: 0;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 15px;
+  font-family: var(--ui-font, system-ui, sans-serif);
+  font-size: calc(15px * var(--ui-font-scale, 1));
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -286,7 +287,7 @@ html[data-world-edges="flush"] .hud-bar :is(.hud-chip, .hud-circle-button)::befo
 }
 
 .settings-button {
-  font-size: 18px;
+  font-size: calc(18px * var(--ui-font-scale, 1));
 }
 
 .bug-report-button svg,
@@ -305,7 +306,7 @@ html[data-world-edges="flush"] .hud-bar :is(.hud-chip, .hud-circle-button)::befo
 
 /* ─── Theme button ──────────────────────────────────────────── */
 .theme-button {
-  font-size: 16px;
+  font-size: calc(16px * var(--ui-font-scale, 1));
 }
 
 :root[data-theme="light"] .hud-chip,
@@ -382,7 +383,7 @@ html[data-world-edges="flush"] .hud-bar :is(.hud-chip, .hud-circle-button)::befo
 }
 
 /*
- * Interface → Toolbar → Activity outline: Still draws the reduced-motion
+ * UI → Toolbar → Activity outline: Still draws the reduced-motion
  * outline. An animated custom property restyles and repaints the chip every
  * frame. :where() keeps the comet's specificity, so the cascade is the same.
  */
@@ -410,18 +411,18 @@ html[data-world-edges="flush"] .hud-bar :is(.hud-chip, .hud-circle-button)::befo
   height: 28px;
   flex-direction: column;
   gap: 1px;
-  padding: 2px 8px;
+  padding: calc(2px * var(--ui-padding-scale, 1)) calc(8px * var(--ui-padding-scale, 1));
 }
 
 .perf-chip--fps .perf-chip__value {
-  font-size: 11px;
+  font-size: calc(11px * var(--ui-font-scale, 1));
   line-height: 12px;
   font-variant-numeric: tabular-nums;
 }
 
 .perf-chip--fps .perf-chip__unit {
   color: #9ca3af;
-  font-size: 7px;
+  font-size: calc(7px * var(--ui-font-scale, 1));
   line-height: 8px;
 }
 
