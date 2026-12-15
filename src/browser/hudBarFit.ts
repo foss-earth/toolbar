@@ -41,7 +41,20 @@ export function browserHudBarLayoutPorts(window: Window & typeof globalThis): Hu
     computedStyle: element => window.getComputedStyle(element),
     createResizeObserver: changed => typeof window.ResizeObserver === "undefined" ? null : new window.ResizeObserver(changed),
     observeMutations(element, changed) {
-      const observer = new window.MutationObserver(changed);
+      const observer = new window.MutationObserver(records => {
+        for (let i = 0; i < records.length; i += 1) {
+          const record = records[i]!;
+          if (record.type === "attributes") { changed(); return; }
+          // Text-node updates (e.g. live FPS/position readouts) do not change the element set;
+          // ResizeObserver already fires if a readout's box width actually changes.
+          for (let j = 0; j < record.addedNodes.length; j += 1) {
+            if (record.addedNodes[j]!.nodeType === 1) { changed(); return; }
+          }
+          for (let j = 0; j < record.removedNodes.length; j += 1) {
+            if (record.removedNodes[j]!.nodeType === 1) { changed(); return; }
+          }
+        }
+      });
       observer.observe(element, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"] });
       return () => observer.disconnect();
     },
@@ -105,7 +118,8 @@ export function fitHudBar(bar: HTMLElement, end: HTMLElement, readItems: () => r
     for (const [index, item] of items.entries()) {
       if (!managed.has(item.element)) managed.set(item.element, item.element.style.order);
       // Ranks preserve the caller's order on ties, even for nested flex items.
-      item.element.style.order = String(index);
+      const nextOrder = String(index);
+      if (item.element.style.order !== nextOrder) item.element.style.order = nextOrder;
       if (!observed.has(item.element)) {
         resize?.observe(item.element);
         observed.add(item.element);
@@ -142,11 +156,14 @@ export function fitHudBar(bar: HTMLElement, end: HTMLElement, readItems: () => r
         reservedWidth = reservationWidth(reserved);
       };
       let endWidth = 0;
+      let endBoxWidth = 0;
       if (includeEnd) {
         if (reservedWidth >= width) reserveRequiredOnly();
         const measureEnd = (): number => {
-          end.style.maxWidth = `${Math.max(0, width - reservedWidth)}px`;
+          const nextMax = `${Math.max(0, width - reservedWidth)}px`;
+          if (end.style.maxWidth !== nextMax) end.style.maxWidth = nextMax;
           const measured = end.getBoundingClientRect().width;
+          endBoxWidth = measured;
           // The detail rail and credit link cannot shrink as much as their text.
           // Count overflowing content; scrollWidth rounds to an integer, so allow
           // its rounding error before treating it as actual overflow.
@@ -158,7 +175,7 @@ export function fitHudBar(bar: HTMLElement, end: HTMLElement, readItems: () => r
           endWidth = measureEnd();
         }
       } else {
-        end.style.maxWidth = "";
+        if (end.style.maxWidth !== "") end.style.maxWidth = "";
       }
       // A manual extra may need another row. Keep the core row's controls when
       // they fit beside the credit on their own, rather than spending their
@@ -171,6 +188,7 @@ export function fitHudBar(bar: HTMLElement, end: HTMLElement, readItems: () => r
       let count = fixed.length + (endWidth > 0 ? 1 : 0);
       used += Math.max(0, count - 1) * gap;
       let full = false;
+      let visibilityMutated = false;
       for (const item of available) {
         let visible = alwaysVisible.has(item);
         if (!visible && !full) {
@@ -179,13 +197,17 @@ export function fitHudBar(bar: HTMLElement, end: HTMLElement, readItems: () => r
           if (visible) { used = next; count++; }
           else full = true;
         }
-        item.element.toggleAttribute("data-hud-overflow-hidden", !visible);
+        const shouldHide = !visible;
+        if (item.element.hasAttribute("data-hud-overflow-hidden") !== shouldHide) {
+          item.element.toggleAttribute("data-hud-overflow-hidden", shouldHide);
+          visibilityMutated = true;
+        }
         item.onFit?.(visible);
       }
       // The provider stays on the first row. Off keeps the corner and the gap.
       // When the row is full, or always, it is the last toolbar item instead.
       const visible = available.filter(item => !item.element.hasAttribute("data-hud-overflow-hidden"));
-      const endLayoutWidth = includeEnd ? end.getBoundingClientRect().width : 0;
+      const endLayoutWidth = includeEnd ? (visibilityMutated ? end.getBoundingClientRect().width : endBoxWidth) : 0;
       let rowUsed = endLayoutWidth;
       let rowCount = endLayoutWidth > 0 ? 1 : 0;
       let fitted = 0;
@@ -200,20 +222,26 @@ export function fitHudBar(bar: HTMLElement, end: HTMLElement, readItems: () => r
       const overflows = fitted < visible.length;
       const place = hudBarEndPlace(options.endPlace?.());
       const join = place === "always" || (place === "when-full" && (overflows || available.some(item => item.element.hasAttribute("data-hud-overflow-hidden"))));
-      bar.classList.toggle("hud-bar--end-attached", join);
+      if (bar.classList.contains("hud-bar--end-attached") !== join) {
+        bar.classList.toggle("hud-bar--end-attached", join);
+      }
       if (!overflows) {
-        end.style.order = originalEndOrder;
+        if (end.style.order !== originalEndOrder) end.style.order = originalEndOrder;
         return;
       }
       const lastOrder = fitted > 0 ? Number(visible[fitted - 1]!.element.style.order) : -1;
-      end.style.order = String(lastOrder + 1);
+      const nextEndOrder = String(lastOrder + 1);
+      if (end.style.order !== nextEndOrder) end.style.order = nextEndOrder;
       for (const item of items) {
         const order = Number(item.element.style.order);
-        if (order > lastOrder) item.element.style.order = String(order + 1);
+        if (order > lastOrder) {
+          const shifted = String(order + 1);
+          if (item.element.style.order !== shifted) item.element.style.order = shifted;
+        }
       }
     };
     // The detail rail and provider stay in this row. A full-width break would put them under it.
-    bar.classList.remove("hud-bar--end-joined");
+    if (bar.classList.contains("hud-bar--end-joined")) bar.classList.remove("hud-bar--end-joined");
     commit(true);
   }
 
