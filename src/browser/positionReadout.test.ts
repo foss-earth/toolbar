@@ -2,7 +2,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POSITION_PARAMETERS } from "../settings.js";
-import { createSettingsRegistry, type SettingsRegistry } from "@g-ai/3d-ui/settings";
+import { createSettingsRegistry, type SettingsRegistry } from "@g-ai/tabs-ui/settings";
 import { createPositionReadout, type PositionReadoutHandle } from "./positionReadout.js";
 import { formatAltitude } from "../position.js";
 
